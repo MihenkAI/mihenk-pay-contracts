@@ -159,6 +159,16 @@ Both were deployed from this code and are verified on Sourcify (exact match). Bo
 
 More on Mihenk and 0G (Compute, Storage, Chain): [`agents/0g`](agents/0g).
 
+## MihenkRecordsRelayed
+
+[`src/MihenkRecordsRelayed.sol`](src/MihenkRecordsRelayed.sol) is MihenkRecords for chains where a relayer pays the gas. It keeps the same records, the same `rootOf(kind, day)` and the same `record()` for direct writes by the writer, and adds `recordSigned(kind, day, root, uri, signature)`. Anyone can submit a signed record, for example a gasless relayer through its ERC-2771 forwarder, but the contract checks the writer's EIP-712 signature over that exact record (domain `MihenkRecords`, version `1`, bound to the chain and the contract). A relayer, or an upgraded or misused forwarder, can delay or drop a record but cannot write one the writer did not sign. Only completed UTC days from the last 14 days can be recorded, and each kind and day can be written once and never changed. Revert reasons are plain strings, because some forwarders decode them for their status events. It holds no funds. Tests: `test/MihenkRecordsRelayed.t.sol`.
+
+| Network | MihenkRecordsRelayed | Writer | Trusted forwarder |
+| --- | --- | --- | --- |
+| Torus Testnet (8196) | [0x5f5c88b2a0ad8bd6b49a3e305132f567872e5642](https://testnet.toruscan.com/address/0x5f5c88b2a0ad8bd6b49a3e305132f567872e5642) | `0xF9cCE67008577E86f7A6AFdFD9BaDc5c616153C7` | `0x478CbFAAD289d3aF08256fCf2938666eca454F03` |
+
+Deployed from this code (solc 0.8.26, optimizer 200 runs, OpenZeppelin 5.1.0) and verified on Toruscan.
+
 ## Bridging USDC to Arc (CCTP)
 
 `bridge/cctp_base_to_arc.mjs` moves USDC from Base to Arc with Circle Bridge Kit (CCTP V2) and the forwarding service, so the receiving wallet needs no gas on Arc. It funded the Arc demo campaign ([burn on Base](https://basescan.org/tx/0xd7c28654dec2e4af81c863787b6b0c5ffc0be6c934fe15a10b784143489b2c32), [mint on Arc](https://explorer.arc.io/tx/0x24db70c203ecd718ae876d1bebe4a5b8732398d9b36add10e7657e00fb153b17)). Run `npm install` in `bridge/`, then `SPONSOR_KEY=0x... AMOUNT=5.40 node cctp_base_to_arc.mjs` for an estimate, adding `SEND=1` to bridge.
