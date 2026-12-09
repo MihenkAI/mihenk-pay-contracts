@@ -2,7 +2,7 @@
 
 Condition-based USDC payments between crypto projects and KOLs (influencers). Part of [Mihenk AI](https://mihenkai.com).
 
-Mihenk AI measures which crypto KOLs really move the market: real reach (median views per post, not followers), bot-screened audiences, and every coin call scored against BTC. Mihenk Pay uses those measurements to settle KOL deals on-chain. The project locks the fee in USDC, the KOL accepts from the payout wallet, and the contract releases the money only when Mihenk verifies the post. Whatever isn't earned goes back to the project.
+Mihenk AI measures which crypto KOLs really move the market: real reach (median views per post, not followers), bot-screened audiences, and every coin call measured by the price move 5 minutes, 1 hour, 4 hours and 24 hours after the post, in the direction the KOL called. Mihenk Pay uses those measurements to settle KOL deals on-chain. The project locks the fee in USDC, the KOL accepts from the payout wallet, and the contract releases the money only when Mihenk verifies the post. Whatever isn't earned goes back to the project.
 
 **Live on Arc, Base, Monad, Sei, Avalanche C-Chain, Arbitrum One and 0G mainnet** with USDC (native USDC; Bridged USDC.e on 0G). Current version: **v2** (22 Oct 2026, addresses below).
 
