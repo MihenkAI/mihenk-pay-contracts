@@ -20,12 +20,12 @@ const HOST = process.env.HOST || "127.0.0.1";
 const SELLER = process.env.X402_SELLER || "";
 const FACILITATOR = process.env.X402_FACILITATOR || "";              // empty = Circle Gateway mainnet
 const NETWORKS = (process.env.X402_NETWORKS || "").split(",").map((s) => s.trim()).filter(Boolean);
-const usd = (v) => (String(v).startsWith("$") ? String(v) : "$" + String(v));   // env holds 0.01 so shells do not expand "$"
-const PRICE = usd(process.env.X402_PRICE || "0.01");
+const usd = (v) => (String(v).startsWith("$") ? String(v) : "$" + String(v));   // env holds 0.10 so shells do not expand "$"
+const PRICE = usd(process.env.X402_PRICE || "0.10");
 const PRICE_KOL = usd(process.env.X402_PRICE_KOL || PRICE);
 const PRICE_COIN = usd(process.env.X402_PRICE_COIN || PRICE);
 // Bulk-download guard: paid calls per paying wallet per UTC day, so the dataset cannot be copied for a few dollars.
-const DAILY_CAP = Number(process.env.X402_DAILY_CAP || 200);
+const DAILY_CAP = Number(process.env.X402_DAILY_CAP || 50);
 const LOG_FILE = process.env.X402_LOG || "payments.jsonl";
 const BASE_URL = process.env.X402_BASE_URL || "https://app.mihenkai.com/x402";
 const PY = process.env.X402_PYTHON || "python3";
