@@ -10,10 +10,10 @@ Live API: `https://app.mihenkai.com/x402/` · OpenAPI: `https://app.mihenkai.com
 
 | Endpoint | Price | Returns |
 | --- | --- | --- |
-| `GET /x402/kol/{handle}` | 0.01 USDC | One KOL on X: Mihenk score, real reach (median views per post), authentic engagement, audience quality, integrity, 90-day call record, last 10 calls |
-| `GET /x402/coin/{symbol}/calls?hours=24` | 0.01 USDC | Measured KOLs who called a coin in the last 1–168 hours: direction, post link, price move at 5 min / 1 h / 4 h / 24 h, each KOL's 90-day record |
-| `GET /x402/pay/kol/{handle}` | 0.01 USDC | Same KOL record, paid with standard x402 (`exact`, USDC on Base) |
-| `GET /x402/pay/coin/{symbol}/calls?hours=24` | 0.01 USDC | Same coin calls, paid with standard x402 (`exact`, USDC on Base) |
+| `GET /x402/kol/{handle}` | 0.10 USDC | One KOL on X: Mihenk score, real reach (median views per post), authentic engagement, audience quality, integrity, 90-day call record, last 10 calls |
+| `GET /x402/coin/{symbol}/calls?hours=24` | 0.10 USDC | Measured KOLs who called a coin in the last 1–168 hours: direction, post link, price move at 5 min / 1 h / 4 h / 24 h, each KOL's 90-day record |
+| `GET /x402/pay/kol/{handle}` | 0.10 USDC | Same KOL record, paid with standard x402 (`exact`, USDC on Base) |
+| `GET /x402/pay/coin/{symbol}/calls?hours=24` | 0.10 USDC | Same coin calls, paid with standard x402 (`exact`, USDC on Base) |
 | `GET /x402/` and `/x402/openapi.json` | free | Description and spec |
 | `GET /x402/0g` | free | Mihenk on 0G: daily 0G Storage archives of the TEE-verified readings and their on-chain records (see [`../0g`](../0g)) |
 
@@ -21,7 +21,7 @@ Live API: `https://app.mihenkai.com/x402/` · OpenAPI: `https://app.mihenkai.com
 - **Standard x402:** the `/x402/pay/...` routes take a plain x402 `exact` payment (EIP-3009 USDC on Base), settled by the
   Coinbase CDP facilitator. Any x402 client works, and the routes are listed in the x402 Bazaar (Agentic.Market).
 - **No charge for nothing:** if a handle or symbol has no measured data, the API answers `404` and the payment is not settled.
-- **Daily limit:** 200 paid calls per paying wallet per UTC day, so the dataset can't be bulk-copied.
+- **Daily limit:** 50 paid calls per paying wallet per UTC day, so the dataset can't be bulk-copied.
 - **What "measured" means:** a call is a KOL post that names a coin with a direction; Mihenk prices it 5 minutes, 1 hour, 4 hours and 24 hours after the post. Details: https://mihenkai.com/methodology.html. Measurement, not investment advice.
 
 ## Buyer: pay from an agent
@@ -56,7 +56,7 @@ import { privateKeyToAccount } from "viem/accounts";
 const client = new x402Client();
 registerExactEvmScheme(client, { signer: privateKeyToAccount(process.env.AGENT_KEY) }); // holds USDC on Base
 const pay = wrapFetchWithPayment(fetch, client);
-const res = await pay("https://app.mihenkai.com/x402/pay/kol/CryptoMichNL");   // 0.01 USDC, gas paid by the facilitator
+const res = await pay("https://app.mihenkai.com/x402/pay/kol/CryptoMichNL");   // 0.10 USDC, gas paid by the facilitator
 console.log(await res.json());
 ```
 
